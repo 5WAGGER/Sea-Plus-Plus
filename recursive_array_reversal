@@ -1,9 +1,13 @@
-/**
+
+/*
+ * Quentin Jeriko
+ * COMS 215
+ * 12/4/2026
  * Project 25.1: Recursive array reversal
- *
  * reverseWithinBounds reverses a range of a char array recursively.
  * reverseCString reverses a whole C string using that function.
  */
+
 #include <iostream>
 #include <cstring>
 using namespace std;
