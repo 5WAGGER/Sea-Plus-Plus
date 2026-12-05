@@ -12,17 +12,7 @@
 #include <cstring>
 using namespace std;
 
-/**
- * Reverses the entries of a[] whose indices lie between lowBound and
- * highBound, inclusive.
- *
- * Precondition:  0 <= lowBound, and highBound is a valid index of a.
- * Postcondition: a[lowBound..highBound] is in reverse order; all other
- *                entries are unchanged.
- *
- * Method: swap the two end entries, then recurse on the inner range.
- * Base case: the range has 0 or 1 entries (lowBound >= highBound).
- */
+// Recursively reverses a[lowBound..highBound] (inclusive) by swapping the ends and moving inward.
 void reverseWithinBounds(char a[], int lowBound, int highBound) {
    if (lowBound >= highBound) {
       return;
@@ -33,16 +23,9 @@ void reverseWithinBounds(char a[], int lowBound, int highBound) {
    reverseWithinBounds(a, lowBound + 1, highBound - 1);
 }
 
-/**
- * Reverses a null-terminated C string in place.
- *
- * Precondition:  str is a valid null-terminated C string.
- * Postcondition: the characters of str are reversed; the '\0' stays at
- *                the end.
- */
+// Reverses a null-terminated C string in place using reverseWithinBounds.
 void reverseCString(char str[]) {
-   int length = strlen(str);
-   reverseWithinBounds(str, 0, length - 1);
+   reverseWithinBounds(str, 0, strlen(str) - 1);
 }
 
 int main() {
@@ -53,13 +36,17 @@ int main() {
    }
    cout << endl;               // AEDCB
 
-   char word[] = "Hello";
-   reverseCString(word);
-   cout << word << endl;       // olleH
+   char word1[] = "Hello";
+   reverseCString(word1);
+   cout << word1 << endl;      // olleH
+
+   char word2[] = "abcd";
+   reverseCString(word2);
+   cout << word2 << endl;      // dcba
 
    char empty[] = "";
-   reverseCString(empty);      // length 0: bounds 0 and -1, no swaps
-   cout << "[" << empty << "]" << endl;
+   reverseCString(empty);
+   cout << "[" << empty << "]" << endl;   // []
 
    return 0;
 }
